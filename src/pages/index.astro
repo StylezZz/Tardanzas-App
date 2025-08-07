@@ -1,25 +1,60 @@
 ---
 import '../styles/global.css';
-// Component Imports
-import Button from '../components/Button.astro';
-
-// Full Astro Component Syntax:
-// https://docs.astro.build/basics/astro-components/
+import { DataForm } from '@/components/form/DataForm';
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro + TailwindCSS</title>
-	</head>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="generator" content={Astro.generator} />
+        <title>Sistema de Control de Tardanzas</title>
+    </head>
 
-	<body>
-		<div class="grid place-items-center h-screen content-center">
-			<Button>Tailwind Button in Astro!</Button>
-			<a href="/markdown-page" class="p-4 underline">Markdown is also supported...</a>
-		</div>
-	</body>
+    <body class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
+        <!-- Header Section -->
+        <header class="bg-white shadow-sm border-b">
+            <div class="container mx-auto px-4 py-6">
+                <div class="text-center">
+                    <h1 class="text-4xl font-bold text-gray-900 mb-2">
+                        Sistema de Control de Tardanzas
+                    </h1>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="py-12">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto">
+                    <!-- Main Form Section -->
+                    <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+                        <div class="bg-gradient-to-r from-blue-600 to-indigo-600 px-8 py-6">
+                            <h2 class="text-2xl font-bold text-white mb-2">Nuevo Registro de Tardanza</h2>
+                            <p class="text-blue-100">Completa el formulario para registrar una tardanza</p>
+                        </div>
+                        
+                        <div class="p-8">
+                            <!-- Info Banner -->
+                            <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6">
+                                <div class="flex items-start">
+                                    <span class="text-amber-600 text-xl mr-3">💡</span>
+                                    <div>
+                                        <h4 class="font-medium text-amber-800 mb-1">Importante</h4>
+                                        <p class="text-sm text-amber-700">
+                                            Asegúrate de completar todos los campos obligatorios. 
+                                            Los datos se enviarán directamente al sistema de control.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <DataForm />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </body>
 </html>
